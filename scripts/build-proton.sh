@@ -39,9 +39,11 @@ x86_64-w64-mingw32-gcc -Os -s -mwindows -o "$helper_tmp" "$repo_root/src/vr-init
 if [[ ! -x "$proton_dir/configure.sh" ]]; then
   chmod +x "$proton_dir/configure.sh"
 fi
-cd "$proton_dir"
-./configure.sh --build-name "$build_name" --enable-ccache
-build_dir="${proton_dir}/build/build-${build_name}"
+configure_dir="${work_root}/configure-${build_name}"
+mkdir -p "$configure_dir"
+cd "$configure_dir"
+"$proton_dir/configure.sh" --build-name "$build_name" --container-engine docker --enable-ccache
+build_dir="${configure_dir}/build/build-${build_name}"
 make -C "$build_dir" redist
 
 redist_dir="${build_dir}/redist"
