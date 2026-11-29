@@ -2,7 +2,7 @@
 
 Run the Dead Space (2008) DSVR mod through Proton and stream it to a Quest headset with WiVRn.
 
-This project packages the Linux-side setup that was validated with DSVR 1.4, Steam Proton, WineOpenXR and WiVRn. It installs a private Steam compatibility-tool wrapper and generates per-game launch options. It does **not** replace the DSVR installer, Steam, Proton, WiVRn or the game.
+This project packages the Linux-side setup that was validated with DSVR 1.4, Steam Proton, WineOpenXR and WiVRn. It installs a private Steam compatibility-tool wrapper and uses WiVRn's standard Steam launch options. It does **not** replace the DSVR installer, Steam, Proton, WiVRn or the game.
 
 ## Status
 
@@ -38,15 +38,15 @@ python3 tools/setup_linux.py install setup.json
 
 If DSVR is not installed yet, follow [`docs/dsvr-installation.md`](docs/dsvr-installation.md). The official Dead Space VR mod page is [talemann-vr.com/DeadSpace](https://talemann-vr.com/DeadSpace/index.html).
 
-The installer creates a compatibility tool under Steam's `compatibilitytools.d` directory and writes generated files under `linux-fixes/` in this repository. It does not create or modify global OpenXR symlinks.
+The installer creates a compatibility tool under Steam's `compatibilitytools.d` directory. It does not create or modify global OpenXR symlinks.
 
-In Steam, select **DSVR WiVRn** as Dead Space's compatibility tool. Then copy the complete line from:
+In Steam, select **DSVR WiVRn** as Dead Space's compatibility tool. Use the standard launch-options line shown by the WiVRn dashboard:
 
-```text
-linux-fixes/steam-launch-options.txt
+```bash
+PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/lib/flatpak/app/io.github.wivrn.wivrn %command%
 ```
 
-into Dead Space's Steam launch options and press Play.
+Paste it into Dead Space's Steam launch options and press Play.
 
 Connect WiVRn before launching. The first successful run should show `WiVRn`, a Quest headset, an OpenXR session in `FOCUSED`, and non-zero DSVR frame-copy counters in `dsvr/dsvr.log`.
 

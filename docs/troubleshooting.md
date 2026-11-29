@@ -12,11 +12,17 @@ OpenXR should reach `FOCUSED`, and the DSVR copy counters should increase. If Op
 
 ## Steam launches flat
 
-Confirm that Steam has `DSVR WiVRn` selected as the compatibility tool and that the generated launch options are present. Do not add a global OpenXR symlink as a first troubleshooting step.
+Confirm that Steam has `DSVR WiVRn` selected as the compatibility tool and that WiVRn's standard launch options are present. Do not add a global OpenXR symlink as a first troubleshooting step.
 
 ## WiVRn runtime is not visible
 
-The launch-options line must contain both `PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1` and `PRESSURE_VESSEL_FILESYSTEMS_RW=...`. Re-run `install` if the WiVRn path changed after a Flatpak update.
+The launch-options line must be WiVRn's standard command:
+
+```bash
+PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/lib/flatpak/app/io.github.wivrn.wivrn %command%
+```
+
+The compatibility wrapper resolves the installed WiVRn files internally, so a Flatpak deployment-hash change does not require editing Steam launch options.
 
 ## OpenXR starts but no headset is detected
 

@@ -19,5 +19,4 @@ Install a complete custom Proton build with WineOpenXR and the DSVR keyed-mutex 
 
 ## Steam runtime
 
-Install Steam Linux Runtime 4 from Steam's Tools library. Steam supplies pressure-vessel and the OpenXR runtime import used by the generated launch options.
-
+Install Steam Linux Runtime 4 from Steam's Tools library. Steam supplies pressure-vessel. Use the standard launch options shown by the WiVRn dashboard; this project does not generate a deployment-specific Flatpak path.

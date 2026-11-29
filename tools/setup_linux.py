@@ -140,18 +140,8 @@ def install(cfg: dict) -> int:
     (tool / "proton").chmod(0o755)
     (tool / "dsvr-wivrn-launch").chmod(0o755)
 
-    output = ROOT / "linux-fixes"
-    output.mkdir(exist_ok=True)
-    runtime = wivrn / "share/openxr/1/openxr_wivrn.json"
-    options = (
-        f"XR_RUNTIME_JSON={runtime} "
-        f"PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 "
-        f"PRESSURE_VESSEL_FILESYSTEMS_RW={wivrn} %command%\n"
-    )
-    (output / "steam-launch-options.txt").write_text(options, encoding="utf-8")
-    (output / "installed-tool.txt").write_text(f"{tool}\n", encoding="utf-8")
     print(f"Installed compatibility tool: {tool}")
-    print(f"Generated launch options: {output / 'steam-launch-options.txt'}")
+    print("Use WiVRn's standard Steam launch options in the game properties.")
     return 0
 
 

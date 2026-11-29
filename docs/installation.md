@@ -38,10 +38,10 @@ This creates a separate compatibility tool named `DSVR-WiVRn`. The original Prot
 
 ## 5. Configure Steam
 
-Select `DSVR WiVRn` in Dead Space's Compatibility settings. Copy the generated launch-options line:
+Select `DSVR WiVRn` in Dead Space's Compatibility settings. Copy the standard launch-options line shown by the WiVRn dashboard:
 
 ```bash
-cat linux-fixes/steam-launch-options.txt
+PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/lib/flatpak/app/io.github.wivrn.wivrn %command%
 ```
 
 Paste it into Dead Space's Launch Options. Connect the Quest in WiVRn, then launch Dead Space.
