@@ -44,7 +44,7 @@ mkdir -p "$configure_dir"
 cd "$configure_dir"
 "$proton_dir/configure.sh" --build-name "$build_name" --container-engine docker --enable-ccache
 build_dir="${configure_dir}/build/build-${build_name}"
-make -C "$build_dir" redist
+make -C "$configure_dir" redist
 
 redist_dir="${build_dir}/redist"
 if [[ ! -d "$redist_dir/files" ]]; then
