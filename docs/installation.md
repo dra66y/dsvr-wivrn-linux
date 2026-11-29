@@ -14,7 +14,8 @@ cp setup.example.json setup.json
 
 Set:
 
-- `steam_library`: the directory containing `steamapps`.
+- `steam_root`: the main Steam installation directory; this is where `compatibilitytools.d` is installed.
+- `steam_library`: the Steam library containing Dead Space. It may be a secondary library.
 - `dead_space_install`: the directory containing `Dead Space.exe`. Leave it empty to let the tool search Steam libraries.
 - `wivrn_root`: the WiVRn Flatpak `files` directory, normally under `/var/lib/flatpak/app/io.github.wivrn.wivrn/.../files`.
 - `base_proton`: the complete Proton executable, not just its `files` directory.
@@ -44,4 +45,3 @@ cat linux-fixes/steam-launch-options.txt
 ```
 
 Paste it into Dead Space's Launch Options. Connect the Quest in WiVRn, then launch Dead Space.
-

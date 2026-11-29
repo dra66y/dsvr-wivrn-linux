@@ -28,7 +28,8 @@ def load_config(path: str) -> dict:
 
 
 def steam_tool_dir(cfg: dict) -> Path:
-    return expand(cfg["steam_library"]) / "compatibilitytools.d" / cfg["compatibility_tool_name"]
+    steam_root = cfg.get("steam_root", cfg["steam_library"])
+    return expand(steam_root) / "compatibilitytools.d" / cfg["compatibility_tool_name"]
 
 
 def locate_game(cfg: dict) -> Path | None:
@@ -50,10 +51,14 @@ def check(cfg: dict) -> tuple[bool, dict]:
     errors: list[str] = []
     values: dict = {}
     steam = expand(cfg["steam_library"])
+    steam_root = expand(cfg.get("steam_root", cfg["steam_library"]))
+    if not (steam_root / "steamapps").is_dir():
+        errors.append(f"Steam root does not contain steamapps: {steam_root}")
     if not (steam / "steamapps").is_dir():
         errors.append(f"Steam library does not contain steamapps: {steam}")
     else:
         values["steam"] = steam
+    values["steam_root"] = steam_root
 
     game = locate_game(cfg)
     if not game:

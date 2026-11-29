@@ -1,4 +1,5 @@
 {
+  "steam_root": "~/.local/share/Steam",
   "steam_library": "~/.local/share/Steam",
   "dead_space_install": "",
   "wivrn_root": "",
@@ -6,4 +7,3 @@
   "compatibility_tool_name": "DSVR-WiVRn",
   "compatibility_tool_display_name": "DSVR WiVRn"
 }
-
