@@ -1,0 +1,7 @@
+setup.json
+linux-fixes/
+*.log
+__pycache__/
+.venv/
+build/
+dist/

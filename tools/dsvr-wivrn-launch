@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# This script runs inside Steam's pressure-vessel container. The Steam launch
+# options must provide XR_RUNTIME_JSON before pressure-vessel starts.
+: "${WIVRN_ROOT:?WIVRN_ROOT was not supplied by the generated compatibility tool}"
+
+export PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1
+export PROTON_USE_WOW64="${PROTON_USE_WOW64:-1}"
+export DSVR_INIT_VR=1
+export DSVR_BYPASS_KEYED_MUTEX=1
+export VR_OVERRIDE="${VR_OVERRIDE:-$WIVRN_ROOT/xrizer}"
+
+rw="${PRESSURE_VESSEL_FILESYSTEMS_RW:-}"
+case ":$rw:" in
+  *":$WIVRN_ROOT:"*) ;;
+  *) rw="${rw:+$rw:}$WIVRN_ROOT" ;;
+esac
+export PRESSURE_VESSEL_FILESYSTEMS_RW="$rw"
+
+exec "$@"
+

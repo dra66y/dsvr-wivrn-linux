@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tool_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+config="$tool_dir/dsvr-wivrn.env"
+if [[ ! -r "$config" ]]; then
+  echo "DSVR-WiVRn: missing $config; run setup_linux.py install" >&2
+  exit 1
+fi
+# shellcheck disable=SC1090
+source "$config"
+
+: "${DSVR_BASE_PROTON:?DSVR_BASE_PROTON is not configured}"
+if [[ ! -x "$DSVR_BASE_PROTON" ]]; then
+  echo "DSVR-WiVRn: Proton launcher not executable: $DSVR_BASE_PROTON" >&2
+  exit 1
+fi
+
+export DSVR_INIT_VR=1
+export DSVR_BYPASS_KEYED_MUTEX=1
+export PROTON_USE_WOW64="${PROTON_USE_WOW64:-1}"
+export VR_PATHREG_OVERRIDE="$tool_dir/openvrpaths.vrpath"
+
+exec "$tool_dir/dsvr-wivrn-launch" "$DSVR_BASE_PROTON" "$@"

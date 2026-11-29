@@ -1,0 +1,14 @@
+"compatibilitytools"
+{
+  "compat_tools"
+  {
+    "DSVR-WiVRn"
+    {
+      "install_path" "."
+      "display_name" "DSVR WiVRn"
+      "from_oslist" "windows"
+      "to_oslist" "linux"
+    }
+  }
+}
+
