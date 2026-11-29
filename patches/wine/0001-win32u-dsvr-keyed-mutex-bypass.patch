@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: DSVR WiVRn Linux maintainers <dsvr-wivrn-linux@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 00:00:00 -0500
+Subject: [PATCH] win32u: add opt-in DSVR keyed-mutex bypass
+
+--- a/dlls/win32u/vulkan.c
++++ b/dlls/win32u/vulkan.c
+@@ -3598,7 +3598,20 @@ static VkResult acquire_keyed_mutexes( VkWin32KeyedMutexAcquireReleaseInfoKHR *mutex_info, struct mempool *pool,
+     UINT i, count = *semaphores_count;
+     VkSemaphoreSubmitInfo *submits;
+     NTSTATUS status;
+
++    /*
++     * DSVR's 32-bit DXVK interop currently reaches this path on Wine/AMD,
++     * but the D3DKMT keyed-mutex operation can fail before the image copy is
++     * submitted. Keep this as an opt-in diagnostic escape hatch: it removes
++     * the translated keyed-mutex waits, allowing callers to test whether the
++     * image itself is otherwise usable.
++     */
++    if (getenv( "DSVR_BYPASS_KEYED_MUTEX" ))
++    {
++        TRACE( "DSVR_BYPASS_KEYED_MUTEX: skipping %u keyed-mutex acquire(s)\n", mutex_info->acquireCount );
++        return VK_SUCCESS;
++    }
++
+     if (!(submits = mem_alloc( pool, (count + mutex_info->acquireCount) * sizeof(*submits) ))) return VK_ERROR_OUT_OF_HOST_MEMORY;
+     memcpy( submits, *semaphores, count * sizeof(*submits) );
+     memset( submits + count, 0, mutex_info->acquireCount * sizeof(*submits) );
+@@ -3654,7 +3668,13 @@ static VkResult release_keyed_mutexes( VkWin32KeyedMutexAcquireReleaseInfoKHR *mutex_info, struct mempool *pool,
+     UINT i, count = *semaphores_count;
+     VkSemaphoreSubmitInfo *submits;
+     NTSTATUS status;
+
++    if (getenv( "DSVR_BYPASS_KEYED_MUTEX" ))
++    {
++        TRACE( "DSVR_BYPASS_KEYED_MUTEX: skipping %u keyed-mutex release(s)\n", mutex_info->releaseCount );
++        return VK_SUCCESS;
++    }
++
+     if (!(submits = mem_alloc( pool, (count + mutex_info->releaseCount) * sizeof(*submits) ))) return VK_ERROR_OUT_OF_HOST_MEMORY;
+     memcpy( submits, *semaphores, count * sizeof(*submits) );
+     memset( submits + count, 0, mutex_info->releaseCount * sizeof(*submits) );

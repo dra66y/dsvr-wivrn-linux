@@ -15,7 +15,7 @@ DSVR_BYPASS_KEYED_MUTEX=1
 
 This is not equivalent to copying one DLL into an unrelated Proton build. Keep the entire build together. The wrapper validates that the configured Proton contains a `proton` launcher, `files/`, and both Wine architecture directories.
 
-The public repository intentionally does not redistribute a Proton archive. Use a build you are legally permitted to obtain, or build one from a compatible Proton/Wine source tree using the documented DSVR patch. A future release will add a reproducible build recipe once the exact upstream source revision and source-level patch are pinned.
+For normal use, download the matching `dsvr-proton-wivrn-*.tar.zst` archive from this repository's Releases page and extract it into Steam's `compatibilitytools.d` directory. See [`proton-distribution.md`](proton-distribution.md). Maintainers can reproduce that archive with [`scripts/build-proton.sh`](../scripts/build-proton.sh); the pinned source and patches are described in [`build-proton.md`](build-proton.md).
 
 ## Tool layout
 
@@ -26,4 +26,3 @@ The configured path should point to the Proton executable, for example:
 ```
 
 It must remain a complete Proton directory. Do not point it at only `files/` or at a DLL.
-

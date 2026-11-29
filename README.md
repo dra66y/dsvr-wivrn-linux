@@ -22,7 +22,7 @@ The custom Proton must be a complete matching build containing the WineOpenXR su
 - Dead Space (2008) installed through Steam, AppID `17470`.
 - A working DSVR installation. Install DSVR from its own distribution; this project does not redistribute it.
 - WiVRn desktop server and Quest client connected before launch.
-- A compatible complete Proton build. See [`docs/proton.md`](docs/proton.md).
+- The released complete Proton build. See [`docs/proton.md`](docs/proton.md) and [`docs/proton-distribution.md`](docs/proton-distribution.md).
 - Python 3.10+ and Git.
 
 ## Install
@@ -35,6 +35,8 @@ ${EDITOR:-nano} setup.json
 python3 tools/setup_linux.py check setup.json
 python3 tools/setup_linux.py install setup.json
 ```
+
+Download and install the custom Proton archive before running the setup commands. If no release is available yet, maintainers can build it with [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
 
 If DSVR is not installed yet, follow [`docs/dsvr-installation.md`](docs/dsvr-installation.md). The official Dead Space VR mod page is [talemann-vr.com/DeadSpace](https://talemann-vr.com/DeadSpace/index.html).
 
