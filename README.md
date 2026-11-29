@@ -36,6 +36,8 @@ python3 tools/setup_linux.py check setup.json
 python3 tools/setup_linux.py install setup.json
 ```
 
+If DSVR is not installed yet, follow [`docs/dsvr-installation.md`](docs/dsvr-installation.md). The official Dead Space VR mod page is [talemann-vr.com/DeadSpace](https://talemann-vr.com/DeadSpace/index.html).
+
 The installer creates a compatibility tool under Steam's `compatibilitytools.d` directory and writes generated files under `linux-fixes/` in this repository. It does not create or modify global OpenXR symlinks.
 
 In Steam, select **DSVR WiVRn** as Dead Space's compatibility tool. Then copy the complete line from:
