@@ -6,7 +6,7 @@ work_root="${DSVR_PROTON_WORK_ROOT:-${repo_root}/.proton-build}"
 proton_dir="${work_root}/proton"
 build_name="${DSVR_PROTON_BUILD_NAME:-DSVR-WiVRn-Proton-11.0-3}"
 proton_ref="${DSVR_PROTON_REF:-proton-11.0-3}"
-archive_name="dsvr-proton-wivrn-${proton_ref#proton-}.tar.zst"
+archive_name="dsvr-wivrn-${proton_ref#proton-}.tar.zst"
 
 mkdir -p "$work_root" "$repo_root/dist"
 
@@ -53,10 +53,17 @@ if [[ ! -d "$redist_dir/files" ]]; then
 fi
 install -D -m 0755 "$helper_tmp" "$redist_dir/files/bin/vr-init-helper.exe"
 
-tool_dir="${repo_root}/dist/${build_name}"
+tool_dir="${repo_root}/dist/DSVR-WiVRn"
 rm -rf "$tool_dir"
 mkdir -p "${repo_root}/dist"
-cp -a "$redist_dir" "$tool_dir"
-tar --zstd -cf "${repo_root}/dist/${archive_name}" -C "${repo_root}/dist" "$build_name"
+mkdir -p "$tool_dir/proton-dist"
+cp -a "$redist_dir"/. "$tool_dir/proton-dist/"
+for metadata in compatibilitytool.vdf toolmanifest.vdf version; do
+  cp -a "$repo_root/tools/compatibility-tool/$metadata" "$tool_dir/$metadata"
+done
+cp -a "$repo_root/tools/compatibility-tool/proton" "$tool_dir/proton"
+cp -a "$repo_root/tools/dsvr-wivrn-launch" "$tool_dir/dsvr-wivrn-launch"
+rm -f "$tool_dir/dsvr-wivrn.env" "$tool_dir/openvrpaths.vrpath"
+tar --zstd -cf "${repo_root}/dist/${archive_name}" -C "${repo_root}/dist" DSVR-WiVRn
 (cd "${repo_root}/dist" && sha256sum "$archive_name" > "$archive_name.sha256")
 echo "Created ${repo_root}/dist/${archive_name}"

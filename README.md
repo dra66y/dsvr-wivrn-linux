@@ -36,11 +36,11 @@ python3 tools/setup_linux.py check setup.json
 python3 tools/setup_linux.py install setup.json
 ```
 
-Download and install the custom Proton archive before running the setup commands. If no release is available yet, maintainers can build it with [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
+Download and extract the bundled compatibility-tool archive before running the setup commands. It contains one Steam-visible tool, **DSVR WiVRn**, with the custom Proton nested inside it. If no release is available yet, maintainers can build it with [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
 
 If DSVR is not installed yet, follow [`docs/dsvr-installation.md`](docs/dsvr-installation.md). The official Dead Space VR mod page is [talemann-vr.com/DeadSpace](https://talemann-vr.com/DeadSpace/index.html).
 
-The installer creates a compatibility tool under Steam's `compatibilitytools.d` directory. It does not create or modify global OpenXR symlinks.
+The installer creates one compatibility tool under Steam's `compatibilitytools.d` directory. The Proton engine is bundled inside that tool; no second DSVR compatibility entry is needed. It does not create or modify global OpenXR symlinks.
 
 In Steam, select **DSVR WiVRn** as Dead Space's compatibility tool. Use the standard launch-options line shown by the WiVRn dashboard:
 

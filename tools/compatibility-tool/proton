@@ -3,24 +3,35 @@ set -euo pipefail
 
 tool_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 config="$tool_dir/dsvr-wivrn.env"
-if [[ ! -r "$config" ]]; then
-  echo "DSVR-WiVRn: missing $config; run setup_linux.py install" >&2
-  exit 1
+if [[ -r "$config" ]]; then
+  # Optional legacy/configured install. Bundled releases do not need this file.
+  # shellcheck disable=SC1090
+  source "$config"
 fi
-# shellcheck disable=SC1090
-source "$config"
 
-: "${DSVR_BASE_PROTON:?DSVR_BASE_PROTON is not configured}"
-: "${WIVRN_ROOT:?WIVRN_ROOT is not configured}"
+DSVR_BASE_PROTON="${DSVR_BASE_PROTON:-$tool_dir/proton-dist/proton}"
 if [[ ! -x "$DSVR_BASE_PROTON" ]]; then
   echo "DSVR-WiVRn: Proton launcher not executable: $DSVR_BASE_PROTON" >&2
   exit 1
 fi
 
+if [[ -z "${WIVRN_ROOT:-}" ]]; then
+  for candidate in \
+    /var/lib/flatpak/app/io.github.wivrn.wivrn/x86_64/stable/active/files \
+    /var/lib/flatpak/app/io.github.wivrn.wivrn/*/*/*/files \
+    /var/lib/flatpak/app/io.github.wivrn.wivrn/*/*/files; do
+    if [[ -f "$candidate/share/openxr/1/openxr_wivrn.json" ]]; then
+      WIVRN_ROOT="$candidate"
+      break
+    fi
+  done
+fi
+if [[ -z "${WIVRN_ROOT:-}" ]]; then
+  echo "DSVR-WiVRn: could not locate the WiVRn Flatpak files; use WiVRn's standard launch options" >&2
+  exit 1
+fi
 export WIVRN_ROOT
 export DSVR_INIT_VR=1
 export DSVR_BYPASS_KEYED_MUTEX=1
 export PROTON_USE_WOW64="${PROTON_USE_WOW64:-1}"
-export VR_PATHREG_OVERRIDE="$tool_dir/openvrpaths.vrpath"
-
 exec "$tool_dir/dsvr-wivrn-launch" "$DSVR_BASE_PROTON" "$@"

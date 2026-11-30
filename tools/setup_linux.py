@@ -79,9 +79,11 @@ def check(cfg: dict) -> tuple[bool, dict]:
     else:
         values["wivrn"] = wivrn
 
-    proton = expand(cfg.get("base_proton", "")) if cfg.get("base_proton") else None
+    bundled = steam_tool_dir(cfg) / "proton-dist" / "proton"
+    configured = expand(cfg.get("base_proton", "")) if cfg.get("base_proton") else None
+    proton = bundled if bundled.is_file() else configured
     if not proton or not proton.is_file() or not os.access(proton, os.X_OK):
-        errors.append("base_proton must point to an executable Proton launcher")
+        errors.append("provide base_proton, or install the bundled DSVR WiVRn archive first")
     else:
         values["proton"] = proton
         proton_root = proton.parent
@@ -128,15 +130,12 @@ def install(cfg: dict) -> int:
 
     wivrn = values["wivrn"]
     proton = values["proton"]
-    (tool / "dsvr-wivrn.env").write_text(
-        f"DSVR_BASE_PROTON={proton.as_posix()!r}\n"
-        f"WIVRN_ROOT={wivrn.as_posix()!r}\n",
-        encoding="utf-8",
-    )
-    (tool / "openvrpaths.vrpath").write_text(json.dumps({
-        "version": 1,
-        "runtime": [str(wivrn / "xrizer")],
-    }, indent=2) + "\n", encoding="utf-8")
+    bundled = tool / "proton-dist" / "proton"
+    if proton.resolve() != bundled.resolve():
+        bundled.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(proton.parent, bundled.parent, dirs_exist_ok=True)
+    for generated in (tool / "dsvr-wivrn.env", tool / "openvrpaths.vrpath"):
+        generated.unlink(missing_ok=True)
     (tool / "proton").chmod(0o755)
     (tool / "dsvr-wivrn-launch").chmod(0o755)
 

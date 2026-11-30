@@ -4,17 +4,17 @@ The custom Proton is distributed as a normal Steam compatibility tool. It is not
 
 ## For users
 
-1. Download the `dsvr-proton-wivrn-*.tar.zst` archive from the repository's Releases page.
+1. Download the `dsvr-wivrn-*.tar.zst` archive from the repository's Releases page.
 2. Verify its accompanying `.sha256` file.
 3. Extract the archive into Steam's compatibility-tools directory:
 
    ```bash
    mkdir -p ~/.local/share/Steam/compatibilitytools.d
-   tar --zstd -xf dsvr-proton-wivrn-*.tar.zst -C ~/.local/share/Steam/compatibilitytools.d
+   tar --zstd -xf dsvr-wivrn-*.tar.zst -C ~/.local/share/Steam/compatibilitytools.d
    ```
 
-4. Restart Steam and select the extracted tool in Dead Space's Compatibility settings.
-5. Run this repository's setup script and use WiVRn's standard launch options from its dashboard.
+4. Restart Steam and select **DSVR WiVRn** in Dead Space's Compatibility settings. There should be only one DSVR entry.
+5. Run this repository's setup script if you want its DSVR/WiVRn preflight checks, then use WiVRn's standard launch options from its dashboard.
 
 The archive must remain a complete directory. Do not copy individual `win32u.so` files between Proton versions.
 

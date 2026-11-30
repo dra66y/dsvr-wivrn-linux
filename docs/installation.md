@@ -18,7 +18,7 @@ Set:
 - `steam_library`: the Steam library containing Dead Space. It may be a secondary library.
 - `dead_space_install`: the directory containing `Dead Space.exe`. Leave it empty to let the tool search Steam libraries.
 - `wivrn_root`: the WiVRn Flatpak `files` directory, normally under `/var/lib/flatpak/app/io.github.wivrn.wivrn/.../files`.
-- `base_proton`: the complete Proton executable, not just its `files` directory.
+- `base_proton`: optional when the bundled DSVR archive is already installed; otherwise the complete Proton executable, not just its `files` directory.
 
 ## 3. Run the read-only check
 
@@ -34,7 +34,7 @@ Fix every reported error before continuing. `check` does not change the game, St
 python3 tools/setup_linux.py install setup.json
 ```
 
-This creates a separate compatibility tool named `DSVR-WiVRn`. The original Proton build is not modified.
+This creates one compatibility tool named `DSVR-WiVRn`. The Proton payload is copied inside that tool when `base_proton` is supplied; the original Proton build is not modified.
 
 ## 5. Configure Steam
 

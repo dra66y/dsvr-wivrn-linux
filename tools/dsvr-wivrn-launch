@@ -11,6 +11,12 @@ export DSVR_INIT_VR=1
 export DSVR_BYPASS_KEYED_MUTEX=1
 export VR_OVERRIDE="${VR_OVERRIDE:-$WIVRN_ROOT/xrizer}"
 
+# Avoid embedding WiVRn's changing Flatpak deployment hash in the install.
+vrpath_file="${TMPDIR:-/tmp}/dsvr-wivrn-openvrpaths.vrpath"
+printf '{\n  "version": 1,\n  "runtime": [\n    "%s"\n  ]\n}\n' \
+  "$(printf '%s' "$WIVRN_ROOT/xrizer" | sed 's/[\\\"]/[\\&]/g')" > "$vrpath_file"
+export VR_PATHREG_OVERRIDE="$vrpath_file"
+
 # The standard pressure-vessel options make WiVRn's Flatpak files visible but
 # do not consistently select its runtime manifest for WineOpenXR. Keep this
 # selection private to the generated compatibility tool; users still use the

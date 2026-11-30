@@ -27,7 +27,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dsvr-proton-wivrn
+          name: dsvr-wivrn
           path: |
             dist/*.tar.zst
             dist/*.sha256
