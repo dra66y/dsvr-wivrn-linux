@@ -58,5 +58,5 @@ rm -rf "$tool_dir"
 mkdir -p "${repo_root}/dist"
 cp -a "$redist_dir" "$tool_dir"
 tar --zstd -cf "${repo_root}/dist/${archive_name}" -C "${repo_root}/dist" "$build_name"
-sha256sum "${repo_root}/dist/${archive_name}" > "${repo_root}/dist/${archive_name}.sha256"
+(cd "${repo_root}/dist" && sha256sum "$archive_name" > "$archive_name.sha256")
 echo "Created ${repo_root}/dist/${archive_name}"
