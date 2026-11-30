@@ -46,7 +46,7 @@ cd "$configure_dir"
 build_dir="${configure_dir}/build/build-${build_name}"
 make -C "$configure_dir" redist
 
-redist_dir="${build_dir}/redist"
+redist_dir="${configure_dir}/redist"
 if [[ ! -d "$redist_dir/files" ]]; then
   echo "Proton redist output was not found at $redist_dir" >&2
   exit 1
