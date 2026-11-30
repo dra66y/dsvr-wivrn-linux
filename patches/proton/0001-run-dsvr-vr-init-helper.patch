@@ -10,6 +10,8 @@ Subject: [PATCH] run DSVR VR registry initialization helper
                  argv = [g_proton.wine_bin, "c:\\windows\\system32\\steam.exe"]
  
 +        if (os.environ.get("DSVR_INIT_VR") == "1" and
++                (os.environ.get("SteamGameId") == "17470" or
++                 os.environ.get("STEAM_COMPAT_APP_ID") == "17470") and
 +                os.path.exists(g_proton.dist_dir + "bin/vr-init-helper.exe")):
 +            helper = "Z:" + os.path.abspath(
 +                g_proton.dist_dir + "bin/vr-init-helper.exe").replace("/", "\\")
