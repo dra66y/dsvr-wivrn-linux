@@ -23,6 +23,7 @@ PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/l
 ```
 
 The compatibility wrapper resolves the installed WiVRn files internally, so a Flatpak deployment-hash change does not require editing Steam launch options.
+It also selects WiVRn's `openxr_wivrn.json` manifest inside the wrapper; do not add a deployment-specific `XR_RUNTIME_JSON` value to Steam's launch options.
 
 ## OpenXR starts but no headset is detected
 
