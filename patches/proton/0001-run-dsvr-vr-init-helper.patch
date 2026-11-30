@@ -5,17 +5,20 @@ Subject: [PATCH] run DSVR VR registry initialization helper
 
 --- a/proton
 +++ b/proton
-@@ -2200,5 +2200,13 @@ if __name__ == "__main__":
-     elif sys.argv[1] == "waitforexitandrun":
-         #wait for wineserver to shut down
-         g_session.run_proc([g_proton.wineserver_bin, "-w"])
+@@ -2155,6 +2155,15 @@ class Session:
+             else:
+                 argv = [g_proton.wine_bin, "c:\\windows\\system32\\steam.exe"]
+ 
 +        if (os.environ.get("DSVR_INIT_VR") == "1" and
 +                os.path.exists(g_proton.dist_dir + "bin/vr-init-helper.exe")):
 +            helper = "Z:" + os.path.abspath(
 +                g_proton.dist_dir + "bin/vr-init-helper.exe").replace("/", "\\")
-+            helper_rc = g_session.run_proc([g_proton.wine_bin, helper])
++            helper_rc = self.run_proc([g_proton.wine_bin, helper])
 +            if helper_rc != 0:
 +                log("DSVR VR registry initialization helper failed: " +
 +                    str(helper_rc))
-         #then run
-         rc = g_session.run()
++
+         rc = self.run_proc(adverb + argv + sys.argv[2:] + self.cmdlineappend)
+ 
+         if remote_debug_proc:
+             remote_debug_proc.kill()
