@@ -11,6 +11,18 @@ export DSVR_INIT_VR=1
 export DSVR_BYPASS_KEYED_MUTEX=1
 export VR_OVERRIDE="${VR_OVERRIDE:-$WIVRN_ROOT/xrizer}"
 
+# The standard pressure-vessel options make WiVRn's Flatpak files visible but
+# do not consistently select its runtime manifest for WineOpenXR. Keep this
+# selection private to the generated compatibility tool; users still use the
+# normal WiVRn dashboard launch options in Steam.
+runtime_json="$WIVRN_ROOT/share/openxr/1/openxr_wivrn.json"
+if [[ -f "$runtime_json" ]]; then
+  export XR_RUNTIME_JSON="${XR_RUNTIME_JSON:-$runtime_json}"
+else
+  echo "DSVR-WiVRn: WiVRn OpenXR manifest not found: $runtime_json" >&2
+  exit 1
+fi
+
 rw="${PRESSURE_VESSEL_FILESYSTEMS_RW:-}"
 case ":$rw:" in
   *":$WIVRN_ROOT:"*) ;;
