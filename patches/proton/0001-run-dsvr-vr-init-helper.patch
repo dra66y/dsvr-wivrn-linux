@@ -5,7 +5,7 @@ Subject: [PATCH] run DSVR VR registry initialization helper
 
 --- a/proton
 +++ b/proton
-@@ -2155,6 +2155,15 @@ class Session:
+@@ -2155,6 +2155,17 @@ class Session:
              else:
                  argv = [g_proton.wine_bin, "c:\\windows\\system32\\steam.exe"]
  
