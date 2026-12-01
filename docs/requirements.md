@@ -15,7 +15,7 @@ xrizer/
 
 ## Proton
 
-Install a complete custom Proton build with WineOpenXR and the DSVR keyed-mutex patch. The tool checks the x86_64 and 32-bit Wine trees for the `DSVR_BYPASS_KEYED_MUTEX` marker. The project does not currently distribute Proton binaries.
+Install the bundled Proton archive from the Releases page. It contains WineOpenXR and the DSVR keyed-mutex patch in one Steam-visible `DSVR WiVRn` compatibility tool. The tool checks the x86_64 and 32-bit Wine trees for the `DSVR_BYPASS_KEYED_MUTEX` marker.
 
 ## Steam runtime
 

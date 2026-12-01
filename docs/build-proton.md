@@ -1,6 +1,6 @@
 # Building and distributing the custom Proton
 
-The compatibility wrapper is intentionally separate from Proton itself. Proton is a large third-party build and must be obtained or built under its own license.
+The compatibility wrapper and Proton payload are packaged together as one Steam-visible tool. Proton is a large third-party build and must be obtained or built under its own license.
 
 The required Wine-side behavior is:
 
@@ -19,7 +19,7 @@ sudo apt install build-essential git gcc-mingw-w64-x86-64
 ./scripts/build-proton.sh
 ```
 
-The script clones Proton when needed, initializes its Wine submodule, applies the Proton and Wine patches, compiles the VR initialization helper, invokes Proton's official `make redist` target, adds the helper to the resulting tool, and creates a `.tar.zst` archive plus SHA-256 checksum under `dist/`. The archive can be unpacked into Steam's `compatibilitytools.d/` directory.
+The script clones Proton when needed, initializes its Wine submodule, applies the Proton and Wine patches, compiles the VR initialization helper, invokes Proton's official `make redist` target, and creates a single-entry `.tar.zst` archive plus SHA-256 checksum under `dist/`. The archive contains the `DSVR WiVRn` wrapper and its nested Proton payload and can be unpacked into Steam's `compatibilitytools.d/` directory.
 
 GitHub Actions can run the same build from **Actions → Build custom Proton**. A tag named `v*` additionally publishes the archive and checksum as a GitHub Release. Proton is a large build and may take several hours on a hosted runner.
 

@@ -30,7 +30,7 @@ This is useful when the installer needs to see the same Windows environment as t
 ```bash
 export STEAM_ROOT="$HOME/.local/share/Steam"
 export GAME_PREFIX="/path/to/SteamLibrary/steamapps/compatdata/17470"
-export DSVR_PROTON="$HOME/.local/share/Steam/compatibilitytools.d/proton-cachyos-wineopenxr-fix/proton"
+export DSVR_PROTON="$HOME/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/proton-dist/proton"
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM_ROOT"
 export STEAM_COMPAT_DATA_PATH="$GAME_PREFIX"
 
@@ -53,7 +53,7 @@ The Windows entry point is `patch_exe.bat`. Run it through the same Wine/Proton 
 ```bash
 export GAME_DIR="/path/to/SteamLibrary/steamapps/common/Dead Space"
 export GAME_PREFIX="/path/to/SteamLibrary/steamapps/compatdata/17470"
-export DSVR_PROTON="$HOME/.local/share/Steam/compatibilitytools.d/proton-cachyos-wineopenxr-fix/proton"
+export DSVR_PROTON="$HOME/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/proton-dist/proton"
 export STEAM_COMPAT_DATA_PATH="$GAME_PREFIX"
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
 
@@ -122,4 +122,3 @@ The bundled script can restore the original backup:
 ```
 
 After the DSVR installer and executable patch both succeed, continue with the main Linux setup instructions.
-
