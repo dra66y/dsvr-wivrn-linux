@@ -37,7 +37,7 @@ tar --zstd -xf dsvr-wivrn-11.0-3.tar.zst \
   -C ~/.local/share/Steam/compatibilitytools.d
 ```
 
-This archive installs exactly one Steam compatibility tool:
+The archive installs the `DSVR WiVRn` compatibility tool. Its Proton build is bundled inside the tool:
 
 ```text
 ~/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/
@@ -45,7 +45,7 @@ This archive installs exactly one Steam compatibility tool:
 └── proton-dist/           # bundled patched Proton engine
 ```
 
-Do not install or select a separate `DSVR-WiVRn-Proton` tool. Restart Steam after extracting the archive. Maintainers who need to build the archive can use [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
+Restart Steam after extracting the archive. Maintainers who need to build the archive can use [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
 
 ### 2. Clone this repository and configure the installer
 
@@ -67,7 +67,7 @@ python3 tools/setup_linux.py install setup.json
 
 If DSVR is not installed yet, follow [`docs/dsvr-installation.md`](docs/dsvr-installation.md). The official Dead Space VR mod page is [talemann-vr.com/DeadSpace](https://talemann-vr.com/DeadSpace/index.html).
 
-The installer validates the existing bundled tool and does not create or modify global OpenXR symlinks.
+The installer validates and refreshes the local `DSVR WiVRn` tool. It does not change Steam's per-game compatibility setting or create/modify global OpenXR symlinks.
 
 In Steam, select **DSVR WiVRn** as Dead Space's compatibility tool. Use the standard launch-options line shown by the WiVRn dashboard:
 
