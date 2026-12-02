@@ -3,7 +3,7 @@
   "steam_library": "~/.local/share/Steam",
   "dead_space_install": "~/.local/share/Steam/steamapps/common/Dead Space",
   "wivrn_root": "/var/lib/flatpak/app/io.github.wivrn.wivrn/x86_64/stable/active/files",
-  "base_proton": "~/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/proton-dist/proton",
+  "base_proton": "",
   "compatibility_tool_name": "DSVR-WiVRn",
   "compatibility_tool_display_name": "DSVR WiVRn"
 }
