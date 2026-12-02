@@ -56,7 +56,7 @@ cp setup.example.json setup.json
 ${EDITOR:-nano} setup.json
 ```
 
-If the bundled `DSVR-WiVRn` tool is installed, leave `base_proton` empty in `setup.json`; the installer will use the nested Proton payload.
+The example points `base_proton` at the Proton executable bundled inside `DSVR-WiVRn`. The installer also detects that nested path automatically, so it may be left empty when the release archive is already installed.
 
 ### 3. Run the preflight and installer
 
