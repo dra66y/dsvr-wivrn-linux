@@ -27,20 +27,47 @@ The custom Proton must be a complete matching build containing the WineOpenXR su
 
 ## Install
 
+### 1. Install the bundled compatibility tool
+
+Download the [unified DSVR WiVRn release](https://github.com/dra66y/dsvr-wivrn-linux/releases/tag/dsvr-wivrn-11.0-3), verify its checksum, and extract it into Steam's compatibility-tools directory:
+
+```bash
+mkdir -p ~/.local/share/Steam/compatibilitytools.d
+tar --zstd -xf dsvr-wivrn-11.0-3.tar.zst \
+  -C ~/.local/share/Steam/compatibilitytools.d
+```
+
+This archive installs exactly one Steam compatibility tool:
+
+```text
+~/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/
+├── proton                 # DSVR WiVRn launcher used by Steam
+└── proton-dist/           # bundled patched Proton engine
+```
+
+Do not install or select a separate `DSVR-WiVRn-Proton` tool. Restart Steam after extracting the archive. Maintainers who need to build the archive can use [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
+
+### 2. Clone this repository and configure the installer
+
 ```bash
 git clone https://github.com/dra66y/dsvr-wivrn-linux.git
 cd dsvr-wivrn-linux
 cp setup.example.json setup.json
 ${EDITOR:-nano} setup.json
+```
+
+If the bundled `DSVR-WiVRn` tool is installed, leave `base_proton` empty in `setup.json`; the installer will use the nested Proton payload.
+
+### 3. Run the preflight and installer
+
+```bash
 python3 tools/setup_linux.py check setup.json
 python3 tools/setup_linux.py install setup.json
 ```
 
-Download and extract the bundled compatibility-tool archive before running the setup commands. It contains one Steam-visible tool, **DSVR WiVRn**, with the custom Proton nested inside it. If no release is available yet, maintainers can build it with [`scripts/build-proton.sh`](scripts/build-proton.sh); see [`docs/build-proton.md`](docs/build-proton.md).
-
 If DSVR is not installed yet, follow [`docs/dsvr-installation.md`](docs/dsvr-installation.md). The official Dead Space VR mod page is [talemann-vr.com/DeadSpace](https://talemann-vr.com/DeadSpace/index.html).
 
-The installer creates one compatibility tool under Steam's `compatibilitytools.d` directory. The Proton engine is bundled inside that tool; no second DSVR compatibility entry is needed. It does not create or modify global OpenXR symlinks.
+The installer validates the existing bundled tool and does not create or modify global OpenXR symlinks.
 
 In Steam, select **DSVR WiVRn** as Dead Space's compatibility tool. Use the standard launch-options line shown by the WiVRn dashboard:
 
