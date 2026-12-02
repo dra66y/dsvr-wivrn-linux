@@ -18,7 +18,7 @@ WINEPREFIX="$DSVR_PREFIX" wine "$HOME/Downloads/DSVR_1.4_Setup.exe"
 Choose the real Steam game directory, for example:
 
 ```text
-Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space
+Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space
 ```
 
 The prefix used for the installer does not need to be the prefix used to launch the game, because DSVR installs its files into the selected game directory. The final game launch still uses the Steam Proton prefix.
@@ -29,7 +29,7 @@ This is useful when the installer needs to see the same Windows environment as t
 
 ```bash
 export STEAM_ROOT="$HOME/.local/share/Steam"
-export GAME_PREFIX="/path/to/SteamLibrary/steamapps/compatdata/17470"
+export GAME_PREFIX="$HOME/.local/share/Steam/steamapps/compatdata/17470"
 export DSVR_PROTON="$HOME/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/proton-dist/proton"
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM_ROOT"
 export STEAM_COMPAT_DATA_PATH="$GAME_PREFIX"
@@ -51,8 +51,8 @@ Dead Space/dsvr/patcher/
 The Windows entry point is `patch_exe.bat`. Run it through the same Wine/Proton environment after the installer finishes:
 
 ```bash
-export GAME_DIR="/path/to/SteamLibrary/steamapps/common/Dead Space"
-export GAME_PREFIX="/path/to/SteamLibrary/steamapps/compatdata/17470"
+export GAME_DIR="$HOME/.local/share/Steam/steamapps/common/Dead Space"
+export GAME_PREFIX="$HOME/.local/share/Steam/steamapps/compatdata/17470"
 export DSVR_PROTON="$HOME/.local/share/Steam/compatibilitytools.d/DSVR-WiVRn/proton-dist/proton"
 export STEAM_COMPAT_DATA_PATH="$GAME_PREFIX"
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
@@ -65,7 +65,7 @@ Because `cmd.exe` needs a Windows path, the most reliable form is to write the f
 
 ```bash
 "$DSVR_PROTON" run cmd.exe /c \
-  'Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space\dsvr\patcher\patch_exe.bat'
+  'Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space\dsvr\patcher\patch_exe.bat'
 ```
 
 The batch file calls:
@@ -94,7 +94,7 @@ This is the failure mode that motivated the Linux instructions. The DSVR files m
 ```bash
 WINEDEBUG=+process,+loaddll \
   "$DSVR_PROTON" run cmd.exe /c \
-  'Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space\dsvr\patcher\patch_exe.bat' \
+  'Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space\dsvr\patcher\patch_exe.bat' \
   2>&1 | tee dsvr-patcher.log
 ```
 
@@ -103,8 +103,8 @@ If the batch file cannot start PowerShell, run the script directly through a Win
 ```bash
 WINEPREFIX="$DSVR_PREFIX" wine powershell.exe \
   -NoProfile -ExecutionPolicy Bypass \
-  -File 'Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space\dsvr\patcher\dsvr_exe_patch.ps1' \
-  -GameDir 'Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space'
+  -File 'Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space\dsvr\patcher\dsvr_exe_patch.ps1' \
+  -GameDir 'Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space'
 ```
 
 The patch is successful when the script reports that `Dead Space.exe` is patched with 4-GB support and without SteamStub. The DSVR log should then report `GAME_BUILD: 4 GB address space yes` on the next launch.
@@ -116,8 +116,8 @@ The bundled script can restore the original backup:
 ```bash
 "$DSVR_PROTON" run powershell.exe \
   -NoProfile -ExecutionPolicy Bypass \
-  -File 'Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space\dsvr\patcher\dsvr_exe_patch.ps1' \
-  -GameDir 'Z:\mnt\data2\SteamLibrary-Linux\steamapps\common\Dead Space' \
+  -File 'Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space\dsvr\patcher\dsvr_exe_patch.ps1' \
+  -GameDir 'Z:\home\your-user\.local\share\Steam\steamapps\common\Dead Space' \
   -Undo
 ```
 
